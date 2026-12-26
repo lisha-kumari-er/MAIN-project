@@ -1,0 +1,8 @@
+{
+  "name": "Blockchain Donation Tracking",
+  "description": "Transparent donations, milestone-based smart contract escrow, IPFS evidence storage, and multi-signature NGO approvals on Polygon Amoy \u0026 Sepolia testnets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
