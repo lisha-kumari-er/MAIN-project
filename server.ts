@@ -1,6 +1,5 @@
 import express, { Request, Response } from 'express';
 import path from 'path';
-import { fileURLToPath } from 'url';
 import { createServer as createViteServer } from 'vite';
 import {
   NGO,
@@ -12,11 +11,8 @@ import {
   NotificationItem,
 } from './src/types/index';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
 const app = express();
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 
 app.use(express.json({ limit: '10mb' }));
 
@@ -50,9 +46,9 @@ function getInitialDemoState(): {
       verificationNotes: 'Verified via NGO Darpan & Section 80G Tax Exemption Certificate on file.',
       requiredApprovals: 2,
       signers: [
-        { walletAddress: '0x42B1B679aE50f9686cA1e42813580556276969C4', name: 'Dr. Ramesh Kulkarni', role: 'Board Trustee & Technical Lead', isActive: true },
-        { walletAddress: '0x91C7924eA53a8c51a0C582736C5B42d174778821', name: 'Sunita Deshmukh', role: 'Chief Financial Auditor', isActive: true },
-        { walletAddress: '0x15D98e82B02cA1659972FaB124C2d385150915D9', name: 'Prof. Amit Verma', role: 'Independent Community Representative', isActive: true },
+        { walletAddress: '0x42B1B679aE50f9686cA1e42813580556276969C4', name: 'Manasa', role: 'Board Trustee & Technical Lead', isActive: true },
+        { walletAddress: '0x91C7924eA53a8c51a0C582736C5B42d174778821', name: 'Manya', role: 'Chief Financial Auditor', isActive: true },
+        { walletAddress: '0x15D98e82B02cA1659972FaB124C2d385150915D9', name: 'Harshitha', role: 'Independent Community Representative', isActive: true },
       ],
       totalRaised: 3.5,
       activeCampaigns: 1,
@@ -317,7 +313,7 @@ function getInitialDemoState(): {
       approvals: [
         {
           signerWallet: '0x42B1B679aE50f9686cA1e42813580556276969C4',
-          signerName: 'Dr. Ramesh Kulkarni (Board Trustee)',
+          signerName: 'Manasa (Board Trustee)',
           txHash: '0x5a189f4b18274a10e82937401928471204918239019284712049182390192847',
           timestamp: '2026-09-13T11:00:00Z',
         },
@@ -350,7 +346,7 @@ function getInitialDemoState(): {
       campaignTitle: 'Clean Water & Solar Filtration for 10 Rural Villages',
       ngoName: 'Asha Clean Water Mission',
       donorWallet: '0x71C83e10A831a29B51E19859A0306E881B433E10',
-      donorName: 'Ananya Sharma',
+      donorName: 'Lisha M',
       amount: 2.0,
       currency: 'MATIC',
       txHash: '0x3a4b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b',
@@ -382,7 +378,7 @@ function getInitialDemoState(): {
       campaignTitle: 'Digital Learning Labs & Tablets for 500 Tribal Girls',
       ngoName: 'Pratham Rural Education Foundation',
       donorWallet: '0x71C83e10A831a29B51E19859A0306E881B433E10',
-      donorName: 'Ananya Sharma',
+      donorName: 'Lisha M',
       amount: 3.0,
       currency: 'MATIC',
       txHash: '0x9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e',
@@ -478,7 +474,7 @@ function getInitialDemoState(): {
       chainId: 80002,
       status: 'confirmed',
       timestamp: '2026-08-05T09:20:11Z',
-      details: { campaignId: 1, donor: 'Ananya Sharma', escrowBalance: 2.0 },
+      details: { campaignId: 1, donor: 'Lisha M', escrowBalance: 2.0 },
     },
     {
       id: 'tx-2',
@@ -520,14 +516,14 @@ function getInitialDemoState(): {
       chainId: 80002,
       status: 'confirmed',
       timestamp: '2026-08-18T18:12:00Z',
-      details: { campaignId: 2, donor: 'Ananya Sharma' },
+      details: { campaignId: 2, donor: 'Lisha M' },
     },
     {
       id: 'tx-5',
       txHash: '0x5a189f4b18274a10e82937401928471204918239019284712049182390192847',
       eventType: 'ReleaseApproved',
       blockNumber: 4836920,
-      from: '0x42B1B679aE50f9686cA1e42813580556276969C4', // Dr Ramesh (Signer 1)
+      from: '0x42B1B679aE50f9686cA1e42813580556276969C4', // Manasa (Signer 1)
       to: '0x9480C23351221f7B94B871842880c1F5A1188B67',
       value: 0.0,
       network: 'Polygon Amoy Testnet',
@@ -550,7 +546,7 @@ function getInitialDemoState(): {
     {
       id: 'notif-2',
       title: 'Signer Approval Recorded (1/2)',
-      message: 'Dr. Ramesh Kulkarni cryptographically signed release request #1 for 1.5 MATIC.',
+      message: 'Manasa cryptographically signed release request #1 for 1.5 MATIC.',
       txHash: '0x5a189f4b18274a10e82937401928471204918239019284712049182390192847',
       isRead: false,
       timestamp: '2026-09-13T11:00:00Z',

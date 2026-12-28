@@ -18,7 +18,6 @@ import { DonorDashboardPage } from './components/pages/DonorDashboardPage';
 import { NGODashboardPage } from './components/pages/NGODashboardPage';
 import { SignerPortalPage } from './components/pages/SignerPortalPage';
 import { PlatformAdminPage } from './components/pages/PlatformAdminPage';
-import { AboutArchitecturePage } from './components/pages/AboutArchitecturePage';
 
 const MainContent: React.FC = () => {
   const {
@@ -48,7 +47,6 @@ const MainContent: React.FC = () => {
         {activePage === 'ngo-dashboard' && <NGODashboardPage />}
         {activePage === 'signer-portal' && <SignerPortalPage />}
         {activePage === 'admin-dashboard' && <PlatformAdminPage />}
-        {activePage === 'about-project' && <AboutArchitecturePage />}
       </main>
 
       <Footer />

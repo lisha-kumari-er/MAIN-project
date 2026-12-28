@@ -12,7 +12,6 @@ import {
   FileCheck2,
   Users,
   Search,
-  BookOpen,
 } from 'lucide-react';
 import { useWeb3, DEMO_PERSONAS } from '../../context/Web3Context';
 import { useApp } from '../../context/AppContext';
@@ -46,15 +45,11 @@ export const Header: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-slate-800 bg-slate-950/90 backdrop-blur-md">
-      {/* Testnet & Academic Notice Bar */}
+      {/* Testnet Notice Bar */}
       <div className="bg-gradient-to-r from-emerald-950/80 via-slate-900 to-emerald-950/80 border-b border-emerald-500/20 px-4 py-1 text-xs text-slate-300">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span className="font-semibold text-emerald-400 tracking-wide uppercase">
-              {isDemoMode ? 'Interactive Demo Mode (College Viva)' : 'Live Testnet Mode'}
-            </span>
-            <span className="text-slate-500">•</span>
             <span className="text-slate-300">Network: <strong className="text-slate-100">{networkName}</strong></span>
             <span className="text-slate-500">•</span>
             <span className="text-slate-400">Escrow Contract: <code className="text-emerald-300 font-mono text-[11px]">0x9480...8B67</code></span>
@@ -69,7 +64,7 @@ export const Header: React.FC = () => {
             </button>
             <button
               onClick={resetDemoState}
-              title="Reset state for college presentation demonstration"
+              title="Reset demo state"
               className="flex items-center gap-1 text-slate-400 hover:text-amber-400 transition text-[11px]"
             >
               <RotateCcw className="w-3 h-3" />
@@ -142,17 +137,6 @@ export const Header: React.FC = () => {
             >
               Ledger Explorer
             </button>
-            <button
-              onClick={() => setActivePage('about-project')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition flex items-center gap-1 ${
-                activePage === 'about-project'
-                  ? 'bg-emerald-950/60 text-emerald-400 border border-emerald-500/30'
-                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
-              }`}
-            >
-              <BookOpen className="w-3.5 h-3.5" />
-              College Architecture
-            </button>
           </nav>
         </div>
 
@@ -223,7 +207,7 @@ export const Header: React.FC = () => {
             <button
               onClick={() => setShowPersonaMenu(!showPersonaMenu)}
               className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-850 border border-slate-800 text-xs text-slate-200 transition"
-              title="Switch demo persona for college viva demonstration"
+              title="Switch persona"
             >
               <div className="w-2 h-2 rounded-full bg-emerald-400"></div>
               <div className="text-left hidden sm:block">

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Lock, ShieldCheck, HardDrive, FileText, ExternalLink, Heart, BookOpen } from 'lucide-react';
+import { Lock, ShieldCheck, HardDrive, FileText, ExternalLink, Heart } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
 export const Footer: React.FC = () => {
@@ -61,15 +61,9 @@ export const Footer: React.FC = () => {
           {/* Technical Resources */}
           <div className="space-y-2.5">
             <span className="text-[11px] uppercase font-mono tracking-wider font-semibold text-slate-300 block">
-              Engineering & Viva
+              Resources
             </span>
             <ul className="space-y-1.5 text-xs">
-              <li>
-                <button onClick={() => setActivePage('about-project')} className="hover:text-emerald-400 transition flex items-center gap-1">
-                  <BookOpen className="w-3 h-3 text-emerald-400" />
-                  <span>College Project Report & Viva</span>
-                </button>
-              </li>
               <li>
                 <a
                   href="https://amoy.polygonscan.com/address/0x9480C23351221f7B94B871842880c1F5A1188B67"

@@ -13,7 +13,7 @@ export interface WalletPersona {
 export const DEMO_PERSONAS: WalletPersona[] = [
   {
     address: '0x71C83e10A831a29B51E19859A0306E881B433E10',
-    name: 'Ananya Sharma',
+    name: 'Lisha M',
     role: 'donor',
     roleLabel: 'Verified Donor',
     balance: '12.45 MATIC',
@@ -28,7 +28,7 @@ export const DEMO_PERSONAS: WalletPersona[] = [
   },
   {
     address: '0x42B1B679aE50f9686cA1e42813580556276969C4',
-    name: 'Dr. Ramesh Kulkarni',
+    name: 'Manasa',
     role: 'ngo_signer',
     roleLabel: 'NGO Signer 1 (Board Trustee)',
     ngoId: 1,
@@ -36,7 +36,7 @@ export const DEMO_PERSONAS: WalletPersona[] = [
   },
   {
     address: '0x91C7924eA53a8c51a0C582736C5B42d174778821',
-    name: 'Sunita Deshmukh',
+    name: 'Manya',
     role: 'ngo_signer',
     roleLabel: 'NGO Signer 2 (Chief Auditor)',
     ngoId: 1,
@@ -44,7 +44,7 @@ export const DEMO_PERSONAS: WalletPersona[] = [
   },
   {
     address: '0x15D98e82B02cA1659972FaB124C2d385150915D9',
-    name: 'Prof. Amit Verma',
+    name: 'Harshitha',
     role: 'ngo_signer',
     roleLabel: 'NGO Signer 3 (Community Rep)',
     ngoId: 1,

@@ -250,7 +250,7 @@ export const DonationModal: React.FC<DonationModalProps> = ({ campaign, isOpen, 
                 type="text"
                 value={donorName}
                 onChange={e => setDonorName(e.target.value)}
-                placeholder="e.g. Ananya Sharma or Anonymous"
+                placeholder="e.g. Lisha M or Anonymous"
                 className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-200 text-xs focus:outline-none focus:border-emerald-500"
               />
             </div>
