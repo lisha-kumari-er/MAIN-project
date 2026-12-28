@@ -1,11 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   ShieldCheck,
   Wallet,
   Bell,
   CheckCircle2,
   ChevronDown,
-  RotateCcw,
   ExternalLink,
   Lock,
   Layers,
@@ -18,15 +17,8 @@ import { useApp } from '../../context/AppContext';
 
 export const Header: React.FC = () => {
   const {
-    account,
     currentPersona,
-    isMetaMaskConnected,
-    isDemoMode,
-    networkName,
-    connectMetaMask,
-    disconnectWallet,
     switchPersona,
-    toggleDemoMode,
   } = useWeb3();
 
   const {
@@ -35,45 +27,44 @@ export const Header: React.FC = () => {
     activeRole,
     setActiveRole,
     notifications,
-    resetDemoState,
+    markNotificationsRead,
   } = useApp();
 
   const [showPersonaMenu, setShowPersonaMenu] = useState(false);
   const [showNotifMenu, setShowNotifMenu] = useState(false);
+  const personaMenuRef = useRef<HTMLDivElement>(null);
+  const notifMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      const target = event.target as Node;
+      if (personaMenuRef.current && !personaMenuRef.current.contains(target)) {
+        setShowPersonaMenu(false);
+      }
+      if (notifMenuRef.current && !notifMenuRef.current.contains(target)) {
+        setShowNotifMenu(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setShowPersonaMenu(false);
+        setShowNotifMenu(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
 
   const unreadCount = notifications.filter(n => !n.isRead).length;
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-slate-800 bg-slate-950/90 backdrop-blur-md">
-      {/* Testnet Notice Bar */}
-      <div className="bg-gradient-to-r from-emerald-950/80 via-slate-900 to-emerald-950/80 border-b border-emerald-500/20 px-4 py-1 text-xs text-slate-300">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span className="text-slate-300">Network: <strong className="text-slate-100">{networkName}</strong></span>
-            <span className="text-slate-500">•</span>
-            <span className="text-slate-400">Escrow Contract: <code className="text-emerald-300 font-mono text-[11px]">0x9480...8B67</code></span>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <button
-              onClick={toggleDemoMode}
-              className="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition text-[11px] font-medium border border-slate-700"
-            >
-              Switch to {isDemoMode ? 'Live MetaMask' : 'Demo Test Wallets'}
-            </button>
-            <button
-              onClick={resetDemoState}
-              title="Reset demo state"
-              className="flex items-center gap-1 text-slate-400 hover:text-amber-400 transition text-[11px]"
-            >
-              <RotateCcw className="w-3 h-3" />
-              Reset Demo
-            </button>
-          </div>
-        </div>
-      </div>
-
       {/* Main Navbar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         {/* Brand */}
@@ -202,10 +193,13 @@ export const Header: React.FC = () => {
             </button>
           </div>
 
-          {/* Test Persona Selector (Crucial for Demo/Viva) */}
-          <div className="relative">
+          {/* Test Persona Selector */}
+          <div className="relative" ref={personaMenuRef}>
             <button
-              onClick={() => setShowPersonaMenu(!showPersonaMenu)}
+              onClick={() => {
+                setShowPersonaMenu(!showPersonaMenu);
+                setShowNotifMenu(false);
+              }}
               className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-850 border border-slate-800 text-xs text-slate-200 transition"
               title="Switch persona"
             >
@@ -263,9 +257,16 @@ export const Header: React.FC = () => {
           </div>
 
           {/* Notifications Dropdown */}
-          <div className="relative">
+          <div className="relative" ref={notifMenuRef}>
             <button
-              onClick={() => setShowNotifMenu(!showNotifMenu)}
+              onClick={() => {
+                const nextOpen = !showNotifMenu;
+                setShowNotifMenu(nextOpen);
+                setShowPersonaMenu(false);
+                if (nextOpen && unreadCount > 0) {
+                  markNotificationsRead();
+                }
+              }}
               className="relative p-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white transition"
             >
               <Bell className="w-4 h-4" />
@@ -303,30 +304,6 @@ export const Header: React.FC = () => {
               </div>
             )}
           </div>
-
-          {/* Wallet Connect Button */}
-          {isMetaMaskConnected && !isDemoMode ? (
-            <div className="flex items-center gap-2">
-              <div className="px-3 py-1.5 rounded-lg bg-emerald-950/40 border border-emerald-500/30 text-xs font-mono text-emerald-300 flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-emerald-400"></div>
-                {account?.slice(0, 6)}...{account?.slice(-4)}
-              </div>
-              <button
-                onClick={disconnectWallet}
-                className="text-xs text-slate-400 hover:text-rose-400"
-              >
-                Disconnect
-              </button>
-            </div>
-          ) : (
-            <button
-              onClick={connectMetaMask}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-semibold shadow-md shadow-emerald-900/30 transition active:scale-95"
-            >
-              <Wallet className="w-3.5 h-3.5" />
-              <span>Connect MetaMask</span>
-            </button>
-          )}
         </div>
       </div>
     </header>

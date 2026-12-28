@@ -1099,7 +1099,13 @@ app.post('/api/ngos/verify', (req: Request, res: Response) => {
   res.json({ success: true, ngo });
 });
 
-// 10. Reset State (College Demo Viva helper)
+// 10. Mark all notifications as read
+app.post('/api/notifications/mark-read', (req: Request, res: Response) => {
+  state.notifications = state.notifications.map(n => ({ ...n, isRead: true }));
+  res.json({ success: true, notifications: state.notifications });
+});
+
+// 11. Reset State
 app.post('/api/reset', (req: Request, res: Response) => {
   state = getInitialDemoState();
   res.json({ success: true, message: 'Platform state reset to initial demo parameters' });

@@ -53,6 +53,7 @@ interface AppContextType {
   approveRelease: (requestId: number) => Promise<{ success: boolean; fundsDisbursed?: boolean; error?: string }>;
   rejectRelease: (requestId: number, reason: string) => Promise<{ success: boolean; error?: string }>;
   verifyNGO: (ngoId: number, status: 'verified' | 'rejected' | 'under_review', notes?: string) => Promise<{ success: boolean; error?: string }>;
+  markNotificationsRead: () => Promise<void>;
   resetDemoState: () => Promise<void>;
 }
 
@@ -385,6 +386,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   };
 
+  // Mark all notifications as read
+  const markNotificationsRead = useCallback(async () => {
+    setNotifications(prev => prev.map(n => ({ ...n, isRead: true })));
+    try {
+      await fetch('/api/notifications/mark-read', { method: 'POST' });
+    } catch (err) {
+      console.error('Failed to mark notifications as read:', err);
+    }
+  }, []);
+
   // Reset Demo State
   const resetDemoState = async () => {
     try {
@@ -435,6 +446,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         approveRelease,
         rejectRelease,
         verifyNGO,
+        markNotificationsRead,
         resetDemoState,
       }}
     >
